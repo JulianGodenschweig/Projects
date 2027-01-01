@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import {
-  Activity, ArrowDownRight, ArrowUpRight, Bell, ChevronDown, CircleHelp,
-  Command, Cpu, Gamepad2, Gauge, LayoutDashboard, Menu, MoreHorizontal,
+  Activity, ArrowUpRight, Bell, ChevronDown, CircleHelp,
+  Cpu, Gamepad2, Gauge, LayoutDashboard, Menu, MoreHorizontal,
   Play, Search, Settings2, ShieldCheck, Sparkles, Terminal, X, Zap
 } from 'lucide-react';
 
@@ -33,7 +33,7 @@ function App() {
   const [query, setQuery] = useState('');
   const [mobileNav, setMobileNav] = useState(false);
   const [activeGame, setActiveGame] = useState<string | null>(null);
-  const [testCount, setTestCount] = useState(12);
+  const [testCount, setTestCount] = useState(0);
   const [lastOutcome, setLastOutcome] = useState('Awaiting test run');
   const [notice, setNotice] = useState('');
 
@@ -151,7 +151,7 @@ function App() {
   );
 }
 
-function Metric({ icon, label, value, note, trend }: { icon: React.ReactNode; label: string; value: string; note: string; trend: string }) {
+function Metric({ icon, label, value, note, trend }: { icon: ReactNode; label: string; value: string; note: string; trend: string }) {
   return <div className="metric-card"><div className="metric-top"><div className="metric-icon">{icon}</div><span>{trend}</span></div><div className="metric-label">{label}</div><div className="metric-value">{value}</div><div className="metric-note"><span className="metric-bullet" />{note}</div></div>;
 }
 
