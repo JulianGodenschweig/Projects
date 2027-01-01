@@ -52,7 +52,7 @@ function App() {
     const next = outcomes[testCount % outcomes.length];
     setTestCount((count) => count + 1);
     setLastOutcome(next);
-    addEvent('Test simulation executed', 'Golden Reels · deterministic QA sequence', 'green');
+    addEvent('Test simulation executed', `${activeGame ?? 'Golden Reels'} · deterministic QA sequence`, 'green');
     setNotice('Test simulation completed. No stake, wallet or prize was involved.');
     window.setTimeout(() => setNotice(''), 3500);
   };
